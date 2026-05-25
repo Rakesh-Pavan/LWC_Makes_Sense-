@@ -1,0 +1,30 @@
+<template>
+    <div class="slds-card slds-p-around_small">
+    <lightning-record-edit-form
+      object-api-name={objectApiName}
+      onsubmit={handleOnSubmit}
+      onsuccess={handleOnSuccess}
+      >
+            <div class="slds-grid slds-wrap slds-p-around_small">
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input-field field-name="Status"></lightning-input-field>
+                </div>
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input-field field-name="Origin"></lightning-input-field>
+                </div>
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input-field field-name="Subject"></lightning-input-field>
+                </div>
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input-field field-name="Priority"></lightning-input-field>
+                </div>
+                <div class="slds-col slds-size_1-of-1">
+                    <lightning-input-field field-name="Description"></lightning-input-field>
+                </div>
+
+                <lightning-button class="slds-m-right_small" type="submit" label="Create Case" variant="brand"></lightning-button>
+                <lightning-button type="reset" variant="outline" label="Reset"></lightning-button>
+        </div>
+    </lightning-record-edit-form>
+    </div>
+</template>

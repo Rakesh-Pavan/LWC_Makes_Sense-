@@ -1,0 +1,154 @@
+<template>
+    <div class="outer-container">
+        <lightning-card title="Mapbox Route Calculator" icon-name="utility:map">
+            <div class="slds-p-around_medium">
+
+                <!-- ── Travel Mode Toggle ── -->
+                <div class="slds-m-bottom_medium">
+                    <p class="section-label">Travel Mode</p>
+                    <div class="mode-toggle">
+                        <button class={drivingBtnClass} onclick={setDriving}>🚗 Driving</button>
+                        <button class={walkingBtnClass} onclick={setWalking}>🚶 Walking</button>
+                    </div>
+                </div>
+
+                <!-- ── Location Inputs ── -->
+                <div class="slds-grid slds-gutters slds-m-bottom_medium">
+
+                    <!-- Origin -->
+                    <div class="slds-col slds-size_1-of-2">
+                        <div class="location-card origin-card">
+                            <p class="card-label">📍 Origin</p>
+                            <div class="tab-group slds-m-bottom_small">
+                                <button class={originAddressBtnClass} onclick={handleOriginModeAddress}>Address</button>
+                                <button class={originCoordsBtnClass}  onclick={handleOriginModeCoords}>Coordinates</button>
+                            </div>
+                            <template if:true={originIsAddressMode}>
+                                <lightning-input
+                                    label="Address"
+                                    placeholder="e.g. Jaipur, Rajasthan, India"
+                                    value={origin.address}
+                                    onchange={handleOriginAddress}>
+                                </lightning-input>
+                            </template>
+                            <template if:true={originIsCoordsMode}>
+                                <lightning-input
+                                    label="Latitude"
+                                    type="number"
+                                    step="0.000001"
+                                    placeholder="e.g. 26.9124"
+                                    value={origin.lat}
+                                    onchange={handleOriginLat}>
+                                </lightning-input>
+                                <lightning-input
+                                    label="Longitude"
+                                    type="number"
+                                    step="0.000001"
+                                    placeholder="e.g. 75.7873"
+                                    value={origin.lng}
+                                    onchange={handleOriginLng}>
+                                </lightning-input>
+                            </template>
+                        </div>
+                    </div>
+
+                    <!-- Destination -->
+                    <div class="slds-col slds-size_1-of-2">
+                        <div class="location-card dest-card">
+                            <p class="card-label">🏁 Destination</p>
+                            <div class="tab-group slds-m-bottom_small">
+                                <button class={destAddressBtnClass} onclick={handleDestModeAddress}>Address</button>
+                                <button class={destCoordsBtnClass}  onclick={handleDestModeCoords}>Coordinates</button>
+                            </div>
+                            <template if:true={destIsAddressMode}>
+                                <lightning-input
+                                    label="Address"
+                                    placeholder="e.g. Mumbai, Maharashtra, India"
+                                    value={destination.address}
+                                    onchange={handleDestAddress}>
+                                </lightning-input>
+                            </template>
+                            <template if:true={destIsCoordsMode}>
+                                <lightning-input
+                                    label="Latitude"
+                                    type="number"
+                                    step="0.000001"
+                                    placeholder="e.g. 19.0760"
+                                    value={destination.lat}
+                                    onchange={handleDestLat}>
+                                </lightning-input>
+                                <lightning-input
+                                    label="Longitude"
+                                    type="number"
+                                    step="0.000001"
+                                    placeholder="e.g. 72.8777"
+                                    value={destination.lng}
+                                    onchange={handleDestLng}>
+                                </lightning-input>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── Calculate Button ── -->
+                <div class="slds-m-bottom_medium slds-grid slds-grid_vertical-align-center">
+                    <lightning-button
+                        variant="brand"
+                        label="Calculate Route"
+                        icon-name="utility:routing_offline"
+                        onclick={calculateRoute}
+                        disabled={isLoading}>
+                    </lightning-button>
+                    <template if:true={isLoading}>
+                        <div class="slds-m-left_small">
+                            <lightning-spinner
+                                alternative-text="Calculating route..."
+                                size="small">
+                            </lightning-spinner>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- ── Error Alert ── -->
+                <template if:true={errorMessage}>
+                    <div class="error-alert slds-m-bottom_medium">
+                        ⚠️ {errorMessage}
+                    </div>
+                </template>
+
+                <!-- ── Results ── -->
+                <template if:true={hasResults}>
+                    <div class="results-bar slds-m-bottom_medium">
+                        <div class="result-chip">
+                            <span class="result-icon">📏</span>
+                            <div>
+                                <div class="result-label">Distance</div>
+                                <div class="result-value">{distance}</div>
+                            </div>
+                        </div>
+                        <div class="result-divider"></div>
+                        <div class="result-chip">
+                            <span class="result-icon">⏱️</span>
+                            <div>
+                                <div class="result-label">Duration</div>
+                                <div class="result-value">{duration}</div>
+                            </div>
+                        </div>
+                        <div class="result-divider"></div>
+                        <div class="result-chip">
+                            <span class="result-icon">🚦</span>
+                            <div>
+                                <div class="result-label">Mode</div>
+                                <div class="result-value">{travelModeLabel}</div>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+
+                <!-- ── Map Container ── -->
+                <div class="map-container"></div>
+
+            </div>
+        </lightning-card>
+    </div>
+</template>

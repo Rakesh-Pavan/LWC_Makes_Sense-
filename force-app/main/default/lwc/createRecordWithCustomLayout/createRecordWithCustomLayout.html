@@ -1,0 +1,27 @@
+<template>
+    <lightning-card title="Create Case Record With Custom Layout using LDS lightning-record-edit-form i.e without calling Apex">
+        <lightning-record-edit-form
+           object-api-name={objectApiName}>
+            <div class="slds-grid slds-wrap slds-p-around_small">
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input-field field-name="Status"></lightning-input-field>
+                </div>
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input-field field-name="Origin"></lightning-input-field>
+                </div>
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input-field field-name="Subject"></lightning-input-field>
+                </div>
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input-field field-name="Priority"></lightning-input-field>
+                </div>
+                <div class="slds-col slds-size_1-of-1">
+                    <lightning-input-field field-name="Description"></lightning-input-field>
+                </div>
+            </div>
+            <lightning-button class="slds-p-around_small" type="submit" label="Create" variant="brand"></lightning-button>
+            <lightning-button type="reset" label="Reset" variant="outline"></lightning-button>
+            
+        </lightning-record-edit-form>
+    </lightning-card>
+</template>

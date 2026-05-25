@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>65.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Generic Widget: Dynamic Related Records</masterLabel>
+    <description>Displays related records for a parent record. Configure childObjectApiName, lookUpFieldApiName, fields, and columns.</description>
+    <targets>
+        <target>lightning__RecordPage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <property name="childObjectApiName" type="String" label="Child Object API Name" description="API name of the child object (e.g., Contact)" />
+            <property name="lookUpFieldApiName" type="String" label="Lookup Field API Name" description="Lookup field on child that references the parent (e.g., AccountId)" />
+            <property name="fields" type="String" label="Fields (comma separated)" description="Comma-separated field API names to query (e.g., Id, Name, Email, AccountId)"/>
+            <property name="columns" type="String" label="Columns (JSON)" description="Optional JSON array for lightning-datatable columns if the component uses it"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

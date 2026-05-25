@@ -1,0 +1,8 @@
+<template>
+    <lightning-card title="Create Account and Show Toast">
+        <div class="slds-p-around_small">
+            <lightning-input type="text" label="Account Name" value={accountName} onchange={handleNameChange}></lightning-input><br>
+            <lightning-button variant="brand" label="Create Account" onclick={handleCreateAccount} icon-name="utility:check"></lightning-button>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,11 @@
+<template>
+    <!-- draft-values={draftValues} onsave={handleSave} -->
+        <lightning-datatable
+            key-field="Id"
+            data={contactList}
+            columns={columns}
+            onsave={handleSave}
+            draft-values={draftValues}
+        >
+        </lightning-datatable>
+</template>

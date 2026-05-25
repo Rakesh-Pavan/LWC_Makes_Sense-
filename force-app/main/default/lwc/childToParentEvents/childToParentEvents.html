@@ -1,0 +1,16 @@
+<template>
+    <lightning-card title="Child to Parent Events" icon-name="custom:custom22">
+        <div class="slds-p-horizontal_medium">
+            <p class="slds-text-body_regular">This component demonstrates how a child component can trigger an event that the parent component listens to.</p> <br>
+            Parent Component <br>
+            Product Selected: {productSelected}<br>
+            <template lwc:if={productName}>
+            Product Details: {productDetails} <br>
+            Product Name: {productName} <br>
+            Product Price: {productPrice} <br>
+            Product Currency: {productCurrency} <br>
+            </template>
+            <c-child-event-trigger onprodselect={handleProdSelect} onobjectselect={handleObjectSelect}></c-child-event-trigger>
+        </div>
+    </lightning-card>
+</template>

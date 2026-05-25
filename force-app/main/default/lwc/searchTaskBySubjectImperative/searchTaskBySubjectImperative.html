@@ -1,0 +1,15 @@
+<template>
+    <lightning-card title="Search Task By Subject Imperative">
+        <lightning-input type="text" label="Enter Subject" onchange={handleSubjectChange} required></lightning-input>
+        <lightning-button variant="brand" label="Search Tasks" onclick={searchTasks} icon-name="utility:search"></lightning-button>
+        <template for:each={taskList} for:item="task">
+            <lightning-card key={task.Id} title={task.Subject}>
+                <p>{task.Description}</p>
+                <p>Priority: {task.Priority}</p>
+                <p>Subject: {task.Subject}</p>
+            </lightning-card>
+        </template>
+        
+    </lightning-card>
+    
+</template>

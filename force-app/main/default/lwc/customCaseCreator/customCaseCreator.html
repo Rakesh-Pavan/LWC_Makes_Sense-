@@ -1,0 +1,10 @@
+<template>     
+    <lightning-card title="Custom Case Creator">
+        <div class="slds-p-around_small">
+            <lightning-input type="text" label="Subject" value={subject} onchange={handleSubjectChange}></lightning-input>
+            <lightning-combobox name="progress" label="Priority" value={priority} placeholder="Select" options={options} onchange={handlePriorityChange}></lightning-combobox> 
+            <lightning-textarea label="Description" value={description} onchange={handleDescriptionChange}></lightning-textarea><br>
+            <lightning-button variant="brand" label="Create Case" onclick={handleCreate} icon-name="utility:check"></lightning-button>
+        </div>
+    </lightning-card>
+</template>

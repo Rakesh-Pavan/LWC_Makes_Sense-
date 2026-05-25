@@ -1,0 +1,7 @@
+<template>
+    <lightning-card title="Reactivity Check in LWC" icon-name="custom:custom14">
+    {userAddress} <br>
+    <c-reactivity-within-child user-address={userAddress} user-details={userDetails}></c-reactivity-within-child> <br>
+    <lightning-button class="slds-m-around_small slds-align_absolute-center" variant="brand" label="Update Address" title="Primary action" onclick={handleUpdateAddress}></lightning-button>
+    </lightning-card>
+</template>

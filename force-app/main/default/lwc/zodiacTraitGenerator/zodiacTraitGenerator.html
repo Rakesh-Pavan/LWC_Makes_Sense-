@@ -1,0 +1,15 @@
+<template>
+    <lightning-card title="Zodiac Trait Generator" icon-name="custom:custom63">
+        <h1> Enter your details and get the zodiac traits </h1>
+         <lightning-input class="slds-m-around_small" value={userName} label="Name" onchange={handleNameChange} required></lightning-input>
+         <lightning-input class="slds-m-around_small" value={dateOfBirth} label="Date of Birth" type="date" onchange={handleDateChange} required></lightning-input> <br>
+         <lightning-button class="slds-m-around_small slds-align_absolute-center" variant="brand" label="Submit" title="Primary action" onclick={handleSubmit}></lightning-button>
+    </lightning-card>
+    <template lwc:if={showProfile}>
+        <lightning-card  variant="Narrow"  title="About You">
+                <lightning-button-icon  icon-name="utility:down" variant="border-filled" alternative-text="Show More" slot="actions"></lightning-button-icon>
+                <p class="slds-p-horizontal_small">{userProfile.trait}</p>
+                <p slot="footer">{userProfile.emoji}</p>
+        </lightning-card>
+    </template>
+</template>

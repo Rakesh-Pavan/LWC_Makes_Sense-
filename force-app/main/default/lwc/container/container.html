@@ -1,0 +1,18 @@
+<template>
+    Container Component <br>
+    Is the component available? {isAvailable} <br>
+    <!-- {productList} <br> -->
+    <!-- // for each itertor -->
+     <template lwc:if={isAvailable}>
+    <template for:each={productList} for:item="product"> 
+        <div key={product.id}>
+        <!-- <p>{product.name}</p>  -->
+        <!-- <c-parent product-list={productList}></c-parent> -->
+        <c-child product-name={product.name} product-list={productList} product-price={product.price}></c-child>
+        </div>
+    </template>
+    </template>
+    <template lwc:if={showTemplate}>
+        <p>This component is called from parent using @api decorator on the child method</p>
+    </template>
+</template>

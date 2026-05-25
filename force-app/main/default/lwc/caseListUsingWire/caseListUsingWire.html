@@ -1,0 +1,9 @@
+<template>
+    <lightning-card title="Case List Using Wire">
+        <template lwc:if={caseList}>
+            <template for:each={caseList} for:item="caseRecord">
+                <li class="slds-p-left_small slds-p-bottom_small" key={caseRecord.Id}>{caseRecord.Subject} - {caseRecord.Priority}</li>
+            </template>
+        </template>
+    </lightning-card>
+</template>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+  <apiVersion>65.0</apiVersion>
+  <isExposed>true</isExposed>
+  <targets>
+    <target>lightning__RecordPage</target>
+    <target>lightning__AppPage</target>
+    <target>lightning__HomePage</target>
+  </targets>
+  <targetConfigs>
+    <targetConfig targets="lightning__RecordPage,lightning__AppPage,lightning__HomePage">
+      <property name="reportConfigName" type="String"
+                label="Report Config Name"
+                description="API name of the PBI_Report_Config__mdt record" />
+      <property name="reportHeight"     type="String"
+                label="Report Height (px)" default="600" />
+      <property name="filterEnabled"    type="Boolean"
+                label="Filter by record ID" default="false" />
+    </targetConfig>
+  </targetConfigs>
+</LightningComponentBundle>

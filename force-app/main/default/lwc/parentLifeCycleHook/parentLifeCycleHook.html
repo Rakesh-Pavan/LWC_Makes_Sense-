@@ -1,0 +1,9 @@
+<template>
+    <lightning-card title="Parent Lifecycle Hook Component" icon-name="custom:custom63">
+        <div class="slds-p-horizontal_medium">
+            <p class="slds-text-body_regular">This component demonstrates the use of lifecycle hooks in a parent component.</p>
+            <c-child-life-cycle-hook name={name}></c-child-life-cycle-hook>
+        </div>
+        <lightning-button label="Parent Click" variant="brand" class="slds-m-top_medium" onclick={handleParentClick}></lightning-button>
+    </lightning-card>
+</template>

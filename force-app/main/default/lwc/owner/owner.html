@@ -1,0 +1,8 @@
+<template>
+    <lightning-card>
+        <h1>Demo of Component composition</h1><br>
+        Owner Component <br>
+        <c-container is-available={isAvailable} product-list={productList}></c-container> 
+        <lightning-button class="slds-m-around_small slds-align_absolute-center" variant="brand" label="Toggle Availability" title="Primary action" onclick={hanleOnClick}></lightning-button>
+    </lightning-card>
+</template>

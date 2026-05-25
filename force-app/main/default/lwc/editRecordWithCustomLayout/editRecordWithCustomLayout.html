@@ -1,0 +1,31 @@
+<template>
+    <lightning-card title="Edit Record with Custom Layout Using lightning-input-field">
+        <lightning-record-edit-form
+        record-id={recordId}
+        object-api-name={objectApiName}
+        onsuccess={handleOnSuccess}>
+            <div class="slds-grid slds-wrap slds-p-around_small">
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input-field field-name="Status"></lightning-input-field>
+                </div>
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input-field field-name="Origin"></lightning-input-field>
+                </div>
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input-field field-name="Subject"></lightning-input-field>    
+                </div>
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input-field field-name="Priority"></lightning-input-field>
+                </div>    
+            
+            <!-- Adding lightning-messages show the validation/Errors in the recordform -->
+            <lightning-messages></lightning-messages>
+
+            <!-- Adding Save Button  -->
+            <lightning-button label="Save" class="slds-m-right_small" variant="brand" type="submit"></lightning-button>
+            <!-- Adding Reset Button  -->
+            <lightning-button label="Reset" variant="outline" type="reset"></lightning-button>
+            </div>
+        </lightning-record-edit-form>
+    </lightning-card>
+</template>

@@ -1,0 +1,19 @@
+.main-container {
+    background-color: #fafbfc;
+    min-height: 500px;
+}
+.signin-card {
+    background-color: #ffffff;
+    border: 1px solid #dcdfe6;
+    border-radius: 4px;
+    max-width: 600px;
+    margin: 100px auto 0;
+}
+.logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.power-bi-text {
+    font-weight: 300;
+}

@@ -1,0 +1,15 @@
+<template>
+    <lightning-card>
+        <template if:false={isMobile}>
+                <h1>Desktop View</h1>
+            <iframe role="presentation" width="1000" height="600" src="https://app.fabric.microsoft.com/rdlEmbed?reportId=cec0de22-8a60-49f6-99c7-288869651a32&autoAuth=true&ctid=906f2348-17ef-4fb9-943a-f0a55a301f94&ctid=906f2348-17ef-4fb9-943a-f0a55a301f94&experience=fabric-developer" frameborder="0" allowfullscreen="true"></iframe>
+        </template>
+        <template if:true={isMobile}>
+                <h1>Mobile View</h1>
+                <!-- <a href={deepLinkUrl}>
+                    Tap here to open the report in Power BI app
+                </a> -->
+                <iframe role="presentation" width="1000" height="600" src="https://app.fabric.microsoft.com/rdlEmbed?reportId=cec0de22-8a60-49f6-99c7-288869651a32&autoAuth=true&ctid=906f2348-17ef-4fb9-943a-f0a55a301f94&ctid=906f2348-17ef-4fb9-943a-f0a55a301f94&experience=fabric-developer&config=mobile" frameborder="0" allowfullscreen="true"></iframe>
+        </template>
+    </lightning-card>
+</template>

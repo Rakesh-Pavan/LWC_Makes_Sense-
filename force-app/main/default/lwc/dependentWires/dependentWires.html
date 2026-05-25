@@ -1,0 +1,10 @@
+<template>
+    <lightning-card title="Related Tasks">
+        {accName}
+        <template lwc:if={tasksFound}>
+            <template for:each={taskList} for:item="taskRec">
+                <li class="slds-p-left_small slds-p-bottom_small" key={taskRec.Id}>{taskRec.Subject} - {taskRec.Priority} - {taskRec.ActivityDate}</li>
+            </template>
+        </template>
+    </lightning-card>
+</template>

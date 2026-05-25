@@ -1,0 +1,45 @@
+<template>
+    <lightning-card title={title}>
+        <div class="report-container">
+
+            <!-- Iframe always renders for both desktop and mobile -->
+            <div class="iframe-wrapper">
+                <iframe
+                    title="Power BI Report"
+                    role="presentation"
+                    class="report-iframe"
+                    src={embedUrl}
+                    frameborder="0"
+                    allowfullscreen="true"
+                    allow="fullscreen">
+                </iframe>
+            </div>
+
+            <!-- Mobile-only: Open in App button or launching indicator -->
+            <template if:true={isMobile}>
+                <div class="fallback-container">
+
+                    <template if:true={isLaunching}>
+                        <div class="launching-indicator">
+                            <lightning-spinner
+                                alternative-text="Opening Power BI App..."
+                                size="small">
+                            </lightning-spinner>
+                            <span class="launching-text">Opening Power BI App...</span>
+                        </div>
+                    </template>
+
+                    <template if:false={isLaunching}>
+                        <lightning-button
+                            label="Open in Power BI App"
+                            onclick={openReport}
+                            variant="brand">
+                        </lightning-button>
+                    </template>
+
+                </div>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

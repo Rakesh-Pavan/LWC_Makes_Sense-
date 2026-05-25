@@ -1,0 +1,32 @@
+<template>
+  <div class="pbi-container">
+ 
+    <!-- Loading state -->
+    <template if:true={isLoading}>
+      <div class="pbi-loading">
+        <lightning-spinner alternative-text="Loading report" size="medium" />
+        <p>Loading report&#x2026;</p>
+      </div>
+    </template>
+ 
+    <!-- Error state -->
+    <template if:true={hasError}>
+      <div class="pbi-error">
+        <lightning-icon icon-name="utility:error" variant="error" size="small" />
+        <span>{errorMessage}</span>
+      </div>
+    </template>
+ 
+    <!-- Report iFrame -->
+    <template if:true={embedUrl}>
+      <iframe
+        src={embedUrl}
+        class="pbi-frame"
+        title="Power BI Report"
+        frameborder="0"
+        allowfullscreen="true"
+      ></iframe>
+    </template>
+ 
+  </div>
+</template>

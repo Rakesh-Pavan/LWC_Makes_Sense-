@@ -1,0 +1,30 @@
+<template>
+    <lightning-card title="Accounts Pagination" icon-name="standard:account">
+        
+        <div class="slds-m-around_medium">
+            <template for:each={accounts} for:item="acc">
+                <p key={acc.Id}>{acc.Name} - {acc.Industry}</p>
+            </template>
+        </div>
+
+        <div class="slds-m-around_medium slds-grid slds-grid_align-spread slds-align-middle">
+            <lightning-button 
+                label="Previous" 
+                icon-name="utility:chevronleft" 
+                onclick={handlePrevious} 
+                disabled={isFirstPage}>
+            </lightning-button>
+            
+            <p>Page {pageNumber} of {totalPages}</p>
+            
+            <lightning-button 
+                label="Next" 
+                icon-name="utility:chevronright" 
+                icon-position="right" 
+                onclick={handleNext} 
+                disabled={isLastPage}>
+            </lightning-button>
+        </div>
+
+    </lightning-card>
+</template>

@@ -1,0 +1,39 @@
+<template>
+    <lightning-card icon-name="custom:custom108">
+
+        <!-- Auth error: show sign-in UI -->
+        <template if:true={isAuthError}>
+            <div class="slds-box slds-theme_default main-container slds-p-around_large">
+                <div class="slds-m-bottom_x-large slds-text-heading_medium">
+                    Forecast Reports
+                </div>
+                <div class="slds-grid slds-grid_vertical slds-grid_align-center slds-text-align_center signin-card slds-p-vertical_xx-large slds-m-top_xx-large">
+                    <div class="slds-col slds-m-bottom_medium logo-container">
+                        <lightning-icon icon-name="custom:custom108" size="large" alternative-text="Power BI"></lightning-icon>
+                        <div class="slds-text-heading_large slds-m-left_small power-bi-text">Power BI</div>
+                    </div>
+                    <div class="slds-col slds-m-bottom_large slds-text-color_weak slds-text-heading_small">
+                        Sign in to view this report
+                    </div>
+                    <div class="slds-col slds-m-top_medium">
+                        <lightning-button variant="brand" label="Sign in" title="Sign in to Power BI" onclick={handleAuthRedirect}></lightning-button>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <!-- Non-auth error: plain message -->
+        <template if:true={isGenericError}>
+            <div class="slds-p-around_medium slds-text-color_error">
+                {errorMessage}
+            </div>
+        </template>
+
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+        </template>
+
+        <div class="report-container" lwc:dom="manual" style="height: 600px; width: 100%;"></div>
+
+    </lightning-card>
+</template>

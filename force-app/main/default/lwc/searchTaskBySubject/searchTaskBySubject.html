@@ -1,0 +1,10 @@
+<template>
+    <lightning-card title="Search Tasks by Subject">
+        <template lwc:if={taskList}>
+           
+            <template for:each={taskList} for:item="task">
+                <li class="slds-p-left_small slds-p-bottom_small" key={task.Id}>{task.Subject} - {task.Priority}</li>
+            </template>
+        </template>
+    </lightning-card>
+</template>

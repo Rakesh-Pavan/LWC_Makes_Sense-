@@ -1,0 +1,14 @@
+<template>
+    Address from Child:{userAddress} <br>
+    
+    <template for:each={userDetails} for:item="detail">
+        <div key={detail.index}></div>
+        Guid: {detail.guid}
+        <template for:each={detail.friends} for:item="friend">
+            <div key={friend.id}>
+            Index: {friend.id} <br>
+            Friend Name: {friend.name} <br>
+            </div>
+        </template>
+    </template>
+</template>
