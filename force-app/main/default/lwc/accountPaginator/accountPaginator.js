@@ -17,6 +17,7 @@ export default class AccountPaginator extends LightningElement {
             this.accounts = data.records;
             this.totalRecords = data.totalRecords;
             this.totalPages = Math.ceil(this.totalRecords / this.pageSize);
+            console.log('Method called with page number:', this.pageNumber); // Temp changes
         } else if (error) {
             console.error('Error fetching accounts:', error);
         }
